@@ -31,6 +31,7 @@ which removes the last added filesystem. If the removal causes the lose of data,
 
 - Don't install the OS of the computer on a filesystem provided by Bundle as Bundle requires some functions of OpenOS.
 - Bundle uses a virtual copy of the file structure. On the one hand this makes "hardware" operations faster, on the other hand it might lead to errors when running out of memory.
+- Bundle works with Lua 5.2 as well as Lua 5.3.
 
 ## Known bugs
 
