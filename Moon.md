@@ -179,8 +179,8 @@ Here is what `__getfield(object, index) -> result` does exactly
 5. Return `nil`
 
 Here is what `__setfield(object, index, value) -> nil` does exactly
-1. Check the namespace of the class of the object and its bases following the MRO.If there is something and it is a data descriptor (has a `__set` field), call it with `object, value`.  Otherwise move to 2.
-2. If the object is a class instance, just check its namespace. If it is a class, check its and the namespaces of its bases following its MRO. If it finds something, don't set anything. Otherwise move to 3.
+1. Check the namespace of the class of the object and its bases following the MRO. If there is something and it is a data descriptor (has a `__set` field), call it with `object, value`.  Otherwise move to 2.
+2. If the object is a class instance, just check its namespace. If it is a class, check its and the namespaces of its bases following its MRO. If it finds something, move to 3. Otherwise move to 4.
 3. Lookup the `__newindex` method in the namespace of the class of the object and its bases following its MRO. If it is a function, call it with `object, index, value`. The results are not returned. Otherwise move to 4.
 4. Set the index `index` of the namespace of the object `object` to the value `value`.
 
@@ -244,6 +244,19 @@ Here is a code snippet that demonstrates how it works:
 ```
 
 Note that `method` is called without colon and the object `self` is passed manually. This has do be done like this as you don't want to pass the super proxy normally.
+
+You can also use this function with data descriptors such as properties for getting and setting data:
+
+```lua
+	C.value = moon.Property(
+		function(self)
+			return super(C, self).value -- use property of base class
+		end,
+		function(self, value)
+			super(C, self).value = value
+		end
+	)
+```
 
 This function is basically nothing but a wrapper of `moon.Super`.
 
