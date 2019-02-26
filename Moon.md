@@ -213,7 +213,7 @@ Since metaclasses are involved in process, I am going to explain here how an new
 4. Return `obj`.
 
 Classes are created similarly. Assume `M` is the metaclass and `MM` its meta-metaclass.
-1. Call the metaclass `M(name, bases, namespace)`. Theoretically you could feed it with any parameters but those three are required in order that it works with the default metaclass `moon.Class`. The function `moon.class` gets the new namespace by a call to `M.__prepare(M, name, bases)` by the way. The call results in a call to `MM.__call(name, bases, namespace)`.
+1. Call the metaclass `M(name, bases, namespace)`. Theoretically you could feed it with any parameters but those three are required in order that it works with the default metaclass `moon.Class` similar to `type` of Python. The function `moon.class` gets the new namespace by a call to `M.__prepare(M, name, bases)` by the way. The call results in a call to `MM.__call(name, bases, namespace)`.
 2. `MM.__call` calls `M.__new(M, name, bases, namespace)`. If `M` inherits from `moon.Class`, this creates a new class `cls` using the given parameters.
 3. `MM.__call` calls the constructor `M.__init(cls, ...)` which is by default empty though.
 4. Return `cls`.
@@ -466,4 +466,21 @@ You can even take this a step further and define a function for the class defini
 
 		...
 	end
+```
+
+## Anonymous classes
+
+You can create a anonymous class that can be with the base class `Base` like this
+
+```lua
+	local object = moon.Class(
+	 Base.__name .. "*", -- Due to debugging, you should give it a name
+	 {Base}, {
+		-- overwrite method in Base
+		method = function(...)
+			...
+		end;
+
+		...
+	})() -- directly create an object
 ```
